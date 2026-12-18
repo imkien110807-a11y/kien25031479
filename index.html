@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        /* Bật hiệu ứng chuyển trang. Nếu script lỗi, sau 1,5 giây trang vẫn tự hiện. */
+        document.documentElement.classList.add('js');
+        setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 1500);
+    </script>
+    <title>Giới thiệu | Vũ Trung Kiên - Digital Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Google Fonts: Be Vietnam Pro, Montserrat & Playfair Display -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS + cấu hình màu/phông chữ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'spidey-red': '#E11D48',
+                        'spidey-crimson': '#DC143C',
+                        'spidey-dark-red': '#881337',
+                        'spidey-blue': '#1D4ED8',
+                        'spidey-navy': '#0F172A',
+                        'spidey-bg': '#08090E',
+                        'spidey-card': '#12131C',
+                    },
+                    fontFamily: {
+                        'sans-vn': ['Be Vietnam Pro', 'Montserrat', 'Segoe UI', 'Arial', 'sans-serif'],
+                        'playfair': ['Playfair Display', 'Times New Roman', 'serif'],
+                        'montserrat': ['Montserrat', 'Segoe UI', 'Arial', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'spidey': '0 14px 40px -10px rgba(225, 29, 72, 0.25)',
+                        'spidey-hover': '0 20px 50px -10px rgba(225, 29, 72, 0.42)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: auto;
+        }
+
+        /* ===== Phông nền Spider-Man toàn trang ===== */
+        body {
+            background-color: #08090E;
+            color: #E5E7EB;
+            font-family: 'Be Vietnam Pro', 'Montserrat', 'Segoe UI', Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        .spiderman-page-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-color: #08090E;
+            background-image:
+                linear-gradient(180deg, rgba(8, 9, 14, 0.50) 0%, rgba(12, 8, 12, 0.62) 55%, rgba(8, 9, 14, 0.78) 100%),
+                radial-gradient(circle at 22% 45%, rgba(8, 9, 14, 0.45), transparent 60%),
+                url('images/spiderman-bg.jpg');
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', 'Times New Roman', serif;
+        }
+
+        .font-montserrat {
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+        }
+
+        .font-sans-vn {
+            font-family: 'Be Vietnam Pro', 'Montserrat', 'Segoe UI', Arial, sans-serif;
+        }
+
+        /* Hiệu ứng mờ -> rõ theo tốc độ cuộn */
+        .reveal {
+            opacity: 0;
+            will-change: opacity, transform;
+        }
+
+        /* Menu thả xuống "Dự án" */
+        .nav-dd {
+            position: relative;
+        }
+
+        .nav-dd-panel {
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            width: 22rem;
+            padding-top: 0.9rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, 8px);
+            transition: opacity .25s ease, transform .25s ease, visibility .25s;
+        }
+
+        .nav-dd:hover .nav-dd-panel,
+        .nav-dd:focus-within .nav-dd-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0);
+        }
+
+        .nav-dd.force-close .nav-dd-panel {
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, 8px);
+        }
+
+        .nav-dd-list {
+            max-height: min(70vh, 26rem);
+            overflow-y: auto;
+        }
+
+        .nav-dd-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .nav-dd-list::-webkit-scrollbar-thumb {
+            background: rgba(225, 29, 72, 0.45);
+            border-radius: 8px;
+        }
+
+        /* ===== Điều hướng giữa 3 trang ===== */
+        .tab-link {
+            color: #9CA3AF;
+            white-space: nowrap;
+        }
+
+        .tab-link:hover,
+        .tab-link.active-tab {
+            color: #FFFFFF;
+            background: rgba(225, 29, 72, 0.16);
+            box-shadow: inset 0 0 0 1px rgba(244, 63, 94, 0.32);
+        }
+
+        /* ===== Phông nền Hero trong suốt để lộ nền Spider-Man chung ===== */
+        .spiderman-hero-bg {
+            background: radial-gradient(circle at 20% 48%, rgba(7, 8, 12, 0.42), transparent 62%);
+        }
+
+        /* ===== Hiệu ứng chuyển trang ===== */
+        html.js body {
+            opacity: 0;
+        }
+
+        html.js.is-ready body {
+            opacity: 1;
+            transition: opacity .45s cubic-bezier(.22, .61, .36, 1);
+        }
+
+        html.js.is-ready.is-leaving body {
+            opacity: 0;
+            transition: opacity .22s ease-in;
+        }
+
+        html.js.is-ready .page-main {
+            animation: pageRise .6s cubic-bezier(.22, .61, .36, 1) both;
+        }
+
+        @keyframes pageRise {
+            from {
+                transform: translateY(16px);
+            }
+
+            to {
+                transform: none;
+            }
+        }
+
+        [id^="bai"],
+        #about-me {
+            scroll-margin-top: 5.5rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html.js body,
+            html.js.is-ready body,
+            html.js.is-ready.is-leaving body {
+                opacity: 1;
+                transition: none;
+            }
+
+            html.js.is-ready .page-main {
+                animation: none;
+            }
+
+            .nav-dd-panel {
+                transition: none;
+            }
+        }
+
+        /* Dự phòng khi chưa có ảnh đại diện */
+        .avatar-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-fallback::after {
+            content: attr(data-initials);
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: .05em;
+            font-family: 'Be Vietnam Pro', 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+        }
+    </style>
+    <noscript>
+        <style>
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        </style>
+    </noscript>
+</head>
+
+<body class="font-sans-vn antialiased selection:bg-spidey-red selection:text-white bg-spidey-bg text-gray-200">
+    <div class="spiderman-page-bg" aria-hidden="true"></div>
+
+    <!-- Navigation (dùng chung cho 3 trang) -->
+    <nav
+        class="sticky top-0 z-50 bg-[#08090E]/85 backdrop-blur-md border-b border-red-500/20 shadow-lg transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex-shrink-0 font-playfair font-bold text-2xl text-white tracking-wide">
+                    Digital <span class="text-rose-500">Portfolio.</span>
+                </a>
+                <div class="flex items-center gap-2 md:gap-4 flex-wrap justify-end">
+                    <a href="index.html"
+                        class="tab-link px-4 py-2 rounded-full text-sm font-semibold transition-colors active-tab"
+                        aria-current="page">Giới thiệu</a>
+                    <div class="nav-dd" id="navProjects">
+                        <a href="projects.html"
+                            class="tab-link px-4 py-2 rounded-full text-sm font-semibold transition-colors inline-flex items-center gap-1"
+                            aria-haspopup="true">
+                            Dự án
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        <div class="nav-dd-panel">
+                            <ul
+                                class="nav-dd-list bg-[#12131C]/95 backdrop-blur-xl rounded-2xl border border-red-500/25 shadow-2xl py-2">
+                                <li><a href="projects.html#bai1" data-lesson="bai1"
+                                        class="flex items-baseline gap-3 px-5 py-3 text-sm text-gray-300 hover:bg-red-500/15 hover:text-white transition-colors duration-200"><span
+                                            class="font-bold text-rose-400 whitespace-nowrap">Bài
+                                            1</span><span>Thao tác cơ bản với tệp và thư mục</span></a></li>
+                                <li><a href="projects.html#bai2" data-lesson="bai2"
+                                        class="flex items-baseline gap-3 px-5 py-3 text-sm text-gray-300 hover:bg-red-500/15 hover:text-white transition-colors duration-200"><span
+                                            class="font-bold text-rose-400 whitespace-nowrap">Bài
+                                            2</span><span>Đánh giá thông tin học thuật</span></a></li>
+                                <li><a href="projects.html#bai3" data-lesson="bai3"
+                                        class="flex items-baseline gap-3 px-5 py-3 text-sm text-gray-300 hover:bg-red-500/15 hover:text-white transition-colors duration-200"><span
+                                            class="font-bold text-rose-400 whitespace-nowrap">Bài
+                                            3</span><span>Viết Prompt cho tác vụ học tập</span></a></li>
+                                <li><a href="projects.html#bai4" data-lesson="bai4"
+                                        class="flex items-baseline gap-3 px-5 py-3 text-sm text-gray-300 hover:bg-red-500/15 hover:text-white transition-colors duration-200"><span
+                                            class="font-bold text-rose-400 whitespace-nowrap">Bài
+                                            4</span><span>Giao tiếp &amp; hợp tác môi trường số</span></a></li>
+                                <li><a href="projects.html#bai5" data-lesson="bai5"
+                                        class="flex items-baseline gap-3 px-5 py-3 text-sm text-gray-300 hover:bg-red-500/15 hover:text-white transition-colors duration-200"><span
+                                            class="font-bold text-rose-400 whitespace-nowrap">Bài
+                                            5</span><span>Sử dụng AI tạo sinh hỗ trợ sáng tạo</span></a></li>
+                                <li><a href="projects.html#bai6" data-lesson="bai6"
+                                        class="flex items-baseline gap-3 px-5 py-3 text-sm text-gray-300 hover:bg-red-500/15 hover:text-white transition-colors duration-200"><span
+                                            class="font-bold text-rose-400 whitespace-nowrap">Bài
+                                            6</span><span>AI có trách nhiệm &amp; liêm chính</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <a href="conclusion.html"
+                        class="tab-link px-4 py-2 rounded-full text-sm font-semibold transition-colors">Tổng kết</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-main">
+        <!-- HERO SECTION (Phông nền Spider-Man + Bố cục 2 cột theo mẫu) -->
+        <section id="home"
+            class="spiderman-hero-bg relative min-h-[calc(100vh-5rem)] flex items-center overflow-hidden border-b border-white/10">
+
+            <div class="max-w-6xl w-full mx-auto px-5 sm:px-8 py-14 lg:py-20 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                    <!-- Cột trái: Thông tin cá nhân & Giới thiệu -->
+                    <div class="lg:col-span-7 text-left">
+                        <!-- Badge DIGITAL PORTFOLIO -->
+                        <div
+                            class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#0d0e16]/75 border border-rose-500/45 mb-5 backdrop-blur-md">
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-rose-400">
+                                DIGITAL PORTFOLIO
+                            </span>
+                        </div>
+
+                        <!-- Tên người dùng (giữ nguyên tên Vũ Trung Kiên) -->
+                        <h1
+                            class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-white tracking-tight leading-[1.12] mb-6 drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+                            Vũ Trung Kiên
+                        </h1>
+
+                        <!-- Khung Ngành học / Trường học -->
+                        <div
+                            class="inline-flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7 bg-[#0d0f18]/85 backdrop-blur-md border border-white/15 rounded-2xl px-6 py-4 mb-7 shadow-[0_12px_36px_rgba(0,0,0,0.55)]">
+                            <div>
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-400 mb-1">
+                                    NGÀNH HỌC
+                                </p>
+                                <p class="text-sm sm:text-base font-semibold text-white">
+                                    Quản lý thông tin
+                                </p>
+                            </div>
+                            <span class="hidden sm:inline-block text-2xl font-light text-gray-600 select-none"
+                                aria-hidden="true">/</span>
+                            <div>
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-400 mb-1">
+                                    TRƯỜNG HỌC
+                                </p>
+                                <p class="text-sm sm:text-base font-semibold text-white">
+                                    Khoa Học Xã Hội và Nhân Văn
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Đoạn mô tả -->
+                        <p
+                            class="text-gray-100 text-base sm:text-[17px] leading-relaxed max-w-xl mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+                            Chào mừng bạn đến với <span class="text-rose-400 font-semibold">Digital Portfolio</span>
+                            của tôi. Đây là nơi tôi tập hợp lại toàn bộ sản phẩm của học phần <span
+                                class="text-rose-400 font-semibold">Nhập môn Công nghệ số và Ứng dụng Trí tuệ Nhân
+                                tạo</span>, sắp xếp thành một tài liệu duy nhất để dễ xem lại và chia sẻ.
+                        </p>
+
+                        <!-- Hai nút hành động -->
+                        <div class="flex flex-wrap items-center gap-4">
+                            <a href="projects.html"
+                                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#DC143C] to-[#E11D48] hover:from-[#E11D48] hover:to-[#F43F5E] text-white font-semibold text-sm sm:text-base shadow-[0_8px_24px_rgba(225,29,72,0.38)] hover:shadow-[0_12px_30px_rgba(225,29,72,0.55)] hover:-translate-y-0.5 transition-all duration-300">
+                                <span>Khám phá dự án</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+                            <a href="#about-me"
+                                class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#10121B]/85 hover:bg-[#191C2A] text-white font-semibold text-sm sm:text-base border border-rose-500/40 hover:border-rose-400/75 hover:-translate-y-0.5 transition-all duration-300">
+                                Tìm hiểu về tôi
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Khung ảnh chân dung (giữ nguyên ảnh avatar.jpg) -->
+                    <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                        <div
+                            class="relative w-full max-w-[330px] sm:max-w-[365px] rounded-[1.85rem] p-3 bg-[#11131C]/90 border border-rose-500/35 shadow-[0_24px_70px_rgba(0,0,0,0.85),0_0_45px_rgba(225,29,72,0.16)] transition-transform duration-300 hover:-translate-y-1.5">
+                            <div data-initials="VK"
+                                class="relative w-full aspect-[3/4] overflow-hidden rounded-[1.3rem] bg-[#181A24] border border-white/10">
+                                <img src="images/avatar.jpg" alt="Vũ Trung Kiên"
+                                    onerror="this.parentElement.classList.add('avatar-fallback'); this.remove();"
+                                    class="w-full h-full object-cover object-top">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 / GIỚI THIỆU BẢN THÂN -->
+        <section id="about-me" class="relative py-20 lg:py-24 bg-transparent">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+                <!-- Tiêu đề phần 01 -->
+                <div class="flex flex-col md:flex-row md:items-center gap-3 md:gap-12 mb-10 reveal">
+                    <div class="flex items-center gap-2.5 md:w-52 flex-shrink-0">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-rose-400">01 / GIỚI
+                            THIỆU</span>
+                    </div>
+                    <h2
+                        class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+                        Giới thiệu bản thân
+                    </h2>
+                </div>
+
+                <!-- 2 cột: Trái (Giới thiệu & Sở thích/Quan tâm) - Phải (Học vấn) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
+                    <!-- Cột trái -->
+                    <div
+                        class="lg:col-span-7 bg-[#0d0e16]/85 backdrop-blur-md rounded-2xl p-7 sm:p-9 border border-rose-500/35 shadow-[0_18px_50px_rgba(0,0,0,0.65)] flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-[0.16em] text-rose-400 mb-4">
+                                GIỚI THIỆU BẢN THÂN
+                            </p>
+                            <p class="text-gray-200 text-base sm:text-[17px] leading-relaxed">
+                                Tôi là <strong class="text-white font-semibold">Vũ Trung Kiên</strong>, hiện đang là
+                                sinh viên lớp <strong class="text-white font-semibold">K70 QLTTA</strong> ngành Quản
+                                lý thông tin tại Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia Hà Nội.
+                                Với tinh thần học tập nghiêm túc và chủ động tiếp cận công nghệ mới, tôi quan tâm đến
+                                công nghệ số, quản trị dữ liệu, nghiên cứu học thuật và ứng dụng trí tuệ nhân tạo
+                                (GenAI).
+                            </p>
+                        </div>
+
+                        <div class="mt-7 pt-6 border-t border-white/10">
+                            <p class="text-xs font-bold uppercase tracking-[0.16em] text-rose-400 mb-4">
+                                LĨNH VỰC QUAN TÂM
+                            </p>
+                            <div class="flex flex-wrap gap-2.5">
+                                <span
+                                    class="px-4 py-1.5 rounded-full bg-red-950/35 border border-rose-500/40 text-rose-400 text-sm font-medium">
+                                    Công nghệ số
+                                </span>
+                                <span
+                                    class="px-4 py-1.5 rounded-full bg-red-950/35 border border-rose-500/40 text-rose-400 text-sm font-medium">
+                                    Quản lý thông tin
+                                </span>
+                                <span
+                                    class="px-4 py-1.5 rounded-full bg-red-950/35 border border-rose-500/40 text-rose-400 text-sm font-medium">
+                                    Trí tuệ nhân tạo
+                                </span>
+                                <span
+                                    class="px-4 py-1.5 rounded-full bg-red-950/35 border border-rose-500/40 text-rose-400 text-sm font-medium">
+                                    Nghiên cứu học thuật
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Thông tin học tập -->
+                    <div
+                        class="lg:col-span-5 bg-[#0d0e16]/85 backdrop-blur-md rounded-2xl p-7 sm:p-9 border border-white/15 shadow-[0_18px_50px_rgba(0,0,0,0.65)]">
+                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-rose-400 mb-2">
+                            HỌC VẤN
+                        </p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mb-6">
+                            Thông tin học tập
+                        </h3>
+
+                        <div class="divide-y divide-dotted divide-white/15 text-sm sm:text-[15px]">
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <span class="text-gray-400">Trường học</span>
+                                <span class="font-semibold text-white text-right">Khoa Học Xã Hội và Nhân Văn</span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <span class="text-gray-400">Ngành học</span>
+                                <span class="font-semibold text-white text-right">Quản lý thông tin</span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <span class="text-gray-400">Đơn vị</span>
+                                <span class="font-semibold text-white text-right">Đại học Quốc gia Hà Nội</span>
+                            </div>
+                            <div class="pt-3.5 flex items-center justify-between gap-4">
+                                <span class="text-gray-400">Lớp học</span>
+                                <span class="font-semibold text-white text-right">K70 QLTTA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 / MỤC TIÊU HỌC TẬP -->
+        <section id="learning-goals" class="relative py-20 lg:py-24 bg-transparent">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+                <!-- Tiêu đề phần 02 -->
+                <div class="flex flex-col md:flex-row md:items-center gap-3 md:gap-12 mb-10 reveal">
+                    <div class="flex items-center gap-2.5 md:w-52 flex-shrink-0">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-rose-400">02 / MỤC TIÊU HỌC
+                            TẬP</span>
+                    </div>
+                    <h2
+                        class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+                        Mục tiêu học tập và định hướng phát triển
+                    </h2>
+                </div>
+
+                <!-- Lưới 4 thẻ mục tiêu -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 reveal">
+                    <!-- Mục tiêu 01 (Thẻ nổi bật nền đỏ) -->
+                    <div
+                        class="lg:col-span-7 bg-gradient-to-br from-[#A10C24]/92 via-[#8D0A1F]/90 to-[#5E0514]/92 backdrop-blur-md rounded-2xl p-7 sm:p-8 border border-rose-400/35 shadow-[0_18px_50px_rgba(185,28,28,0.28)]">
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-rose-200">MỤC TIÊU
+                                01</span>
+                            <span
+                                class="px-3.5 py-1 rounded-full bg-amber-950/55 border border-amber-400/45 text-[11px] font-bold uppercase tracking-wider text-amber-200">
+                                TRỌNG TÂM
+                            </span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white uppercase tracking-tight mb-3">
+                            NẮM VỮNG KỸ NĂNG SỐ
+                        </h3>
+                        <p class="text-rose-50/90 text-sm sm:text-base leading-relaxed">
+                            Rèn luyện khả năng sử dụng các công cụ và nền tảng số để hỗ trợ việc học tập, quản lý tài
+                            nguyên số, xử lý dữ liệu và giải quyết công việc hiệu quả.
+                        </p>
+                    </div>
+
+                    <!-- Mục tiêu 02 -->
+                    <div
+                        class="lg:col-span-5 bg-[#0d0e16]/85 backdrop-blur-md rounded-2xl p-7 sm:p-8 border border-white/15 shadow-[0_18px_50px_rgba(0,0,0,0.65)]">
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-rose-400">MỤC TIÊU
+                                02</span>
+                            <span
+                                class="px-3.5 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-semibold uppercase tracking-wider text-gray-300">
+                                KỸ NĂNG
+                            </span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white uppercase tracking-tight mb-3">
+                            NÂNG CAO NĂNG LỰC THÔNG TIN
+                        </h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Biết cách tìm kiếm, sàng lọc, đánh giá độ tin cậy và sử dụng thông tin từ các nguồn khoa học
+                            đáng tin cậy, phục vụ học tập và nghiên cứu.
+                        </p>
+                    </div>
+
+                    <!-- Mục tiêu 03 -->
+                    <div
+                        class="lg:col-span-5 bg-[#0d0e16]/85 backdrop-blur-md rounded-2xl p-7 sm:p-8 border border-white/15 shadow-[0_18px_50px_rgba(0,0,0,0.65)]">
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-rose-400">MỤC TIÊU
+                                03</span>
+                            <span
+                                class="px-3.5 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-semibold uppercase tracking-wider text-gray-300">
+                                ĐỊNH HƯỚNG
+                            </span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white uppercase tracking-tight mb-3">
+                            ỨNG DỤNG TRÍ TUỆ NHÂN TẠO
+                        </h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Làm chủ kỹ thuật Prompt Engineering (Few-shot, Role-prompting, Chain-of-Thought) và vận
+                            dụng GenAI vào tổng hợp tài liệu, sáng tạo nội dung học thuật hiệu quả.
+                        </p>
+                    </div>
+
+                    <!-- Mục tiêu 04 -->
+                    <div
+                        class="lg:col-span-7 bg-[#0d0e16]/85 backdrop-blur-md rounded-2xl p-7 sm:p-8 border border-white/15 shadow-[0_18px_50px_rgba(0,0,0,0.65)]">
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-rose-400">MỤC TIÊU
+                                04</span>
+                            <span
+                                class="px-3.5 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-semibold uppercase tracking-wider text-gray-300">
+                                PHÁT TRIỂN
+                            </span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white uppercase tracking-tight mb-3">
+                            PHÁT TRIỂN BẢN THÂN &amp; LIÊM CHÍNH
+                        </h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Tăng cường khả năng tự học, tư duy phân tích và hợp tác trong môi trường số; luôn kiểm chứng
+                            nguồn tin và sử dụng công nghệ, AI một cách có trách nhiệm và liêm chính học thuật.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 / MỤC ĐÍCH XÂY DỰNG DIGITAL PORTFOLIO -->
+        <section id="purpose" class="relative py-20 lg:py-24 bg-transparent">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start reveal">
+                    <!-- Cột trái -->
+                    <div class="lg:col-span-5">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-rose-400">03 / MỤC
+                                ĐÍCH</span>
+                        </div>
+                        <h2
+                            class="text-3xl sm:text-4xl font-extrabold text-white leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+                            Mục đích xây dựng<br class="hidden sm:inline"> Digital Portfolio
+                        </h2>
+                    </div>
+
+                    <!-- Cột phải: 3 mục đánh số 01. 02. 03. -->
+                    <div
+                        class="lg:col-span-7 bg-[#0b0c13]/75 backdrop-blur-md rounded-2xl border border-white/10 border-t-2 border-t-white/85 px-6 sm:px-8 divide-y divide-white/15 shadow-[0_18px_50px_rgba(0,0,0,0.6)]">
+                        <div class="py-7 flex items-start gap-6 sm:gap-10">
+                            <span class="text-xl sm:text-2xl font-extrabold text-rose-500 flex-shrink-0 w-10">01.</span>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Thể hiện năng lực</h3>
+                                <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                    Giới thiệu những kiến thức quản lý thông tin, kỹ năng số và khả năng làm chủ công
+                                    nghệ AI được tích lũy trong quá trình học tập.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="py-7 flex items-start gap-6 sm:gap-10">
+                            <span class="text-xl sm:text-2xl font-extrabold text-rose-500 flex-shrink-0 w-10">02.</span>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Lưu trữ sản phẩm học tập</h3>
+                                <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                    Số hóa và hệ thống hóa toàn bộ bài thực hành từ quản lý tệp cá nhân, chuẩn hóa trích
+                                    dẫn Harvard/APA, điều phối nhóm qua Trello/Discord đến phối hợp công cụ AI vào một
+                                    không gian trực tuyến thống nhất.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="py-7 flex items-start gap-6 sm:gap-10">
+                            <span class="text-xl sm:text-2xl font-extrabold text-rose-500 flex-shrink-0 w-10">03.</span>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Theo dõi quá trình phát triển
+                                </h3>
+                                <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                    Tối ưu cấu trúc theo tiêu chí <strong
+                                        class="text-rose-400 font-semibold">Scannable</strong>
+                                    (dễ đọc lướt), giúp nhìn lại quá trình học tập, đánh giá sự tiến bộ qua từng tuần và
+                                    xác định hướng hoàn thiện trong tương lai.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (theo mẫu) -->
+    <footer class="bg-[#08090E]/88 backdrop-blur-md pt-12 pb-8 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-8 pb-8">
+                <!-- Cột trái Footer -->
+                <div>
+                    <div class="flex items-center gap-4 mb-5">
+                        <div
+                            class="w-11 h-11 rounded-xl bg-white/95 p-1.5 flex items-center justify-center shadow-md flex-shrink-0">
+                            <img src="images/vnu-logo.png" alt="Logo ĐHQGHN" class="w-full h-full object-contain">
+                        </div>
+                        <div class="h-8 w-px bg-white/15"></div>
+                        <div>
+                            <p class="text-sm font-extrabold uppercase tracking-[0.12em] text-white">
+                                DIGITAL PORTFOLIO
+                            </p>
+                            <p class="text-[11px] font-medium uppercase tracking-[0.08em] text-gray-400">
+                                NHẬP MÔN CÔNG NGHỆ SỐ VÀ ỨNG DỤNG TRÍ TUỆ NHÂN TẠO
+                            </p>
+                        </div>
+                    </div>
+                    <p class="text-base font-bold text-white mb-1">Vũ Trung Kiên</p>
+                    <p class="text-sm text-gray-400">Quản lý thông tin · Lớp K70 QLTTA</p>
+                </div>
+
+                <!-- Cột phải Footer -->
+                <div class="flex flex-col md:items-end gap-4">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <a href="#home"
+                            class="px-5 py-2 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/15 hover:border-rose-500/45 text-sm font-medium text-gray-200 hover:text-white transition-colors">
+                            Giới thiệu
+                        </a>
+                        <a href="projects.html"
+                            class="px-5 py-2 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/15 hover:border-rose-500/45 text-sm font-medium text-gray-200 hover:text-white transition-colors">
+                            Dự án
+                        </a>
+                        <a href="conclusion.html"
+                            class="px-5 py-2 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/15 hover:border-rose-500/45 text-sm font-medium text-gray-200 hover:text-white transition-colors">
+                            Tổng kết
+                        </a>
+                    </div>
+                    <a href="#top" data-scroll-top="true"
+                        class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-300 hover:text-white transition-colors">
+                        <span>Lên đầu trang</span>
+                        <span aria-hidden="true">&uarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div
+                class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-gray-400">
+                <p>© 2026 Digital Portfolio — Vũ Trung Kiên.</p>
+                <p>Ngành Quản lý thông tin · ĐH Khoa học Xã hội và Nhân văn</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script: cuộn mượt, hiện dần theo cuộn, chuyển trang mượt, cuộn tới bài từ menu -->
+    <script>
+            (function () {
+                'use strict';
+
+                const NAV_OFFSET = 80; // chiều cao thanh điều hướng (h-20)
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                /* ====== HIỆN DẦN THEO TỐC ĐỘ CUỘN ====== */
+                const revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+                function updateReveal() {
+                    const vh = window.innerHeight;
+                    const start = vh * 0.97;   // phần tử bắt đầu hiện khi chạm mép dưới màn hình
+                    const span = vh * 0.27;    // hiện rõ hoàn toàn sau khi đi lên khoảng 27% chiều cao màn hình
+                    for (let i = 0; i < revealEls.length; i++) {
+                        const el = revealEls[i];
+                        const r = el.getBoundingClientRect();
+                        if (r.width === 0 && r.height === 0) continue; // đang nằm trong tab bị ẩn
+                        let p = 1;
+                        if (!reduceMotion) {
+                            const baseTop = r.top - (el._shift || 0);
+                            const lag = (parseFloat(el.dataset.lag) || 0) * vh * 0.05;
+                            p = (start - lag - baseTop) / span;
+                            p = p < 0 ? 0 : (p > 1 ? 1 : p);
+                        }
+                        const shift = (1 - p) * 40;
+                        el._shift = shift;
+                        el.style.opacity = p.toFixed(3);
+                        el.style.transform = p >= 1 ? 'none' : 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
+                    }
+                }
+
+                /* ====== CUỘN MƯỢT (quán tính) ====== */
+                let current = window.scrollY, target = current, running = false, lastT = 0;
+
+                function maxScroll() {
+                    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+                }
+
+                function frame(t) {
+                    const dt = Math.min(50, t - (lastT || t));
+                    lastT = t;
+                    const diff = target - current;
+                    if (Math.abs(diff) < 0.4) {
+                        current = target;
+                        running = false;
+                    } else {
+                        current += diff * (1 - Math.pow(1 - 0.11, dt / 16.67));
+                    }
+                    window.scrollTo(0, current);
+                    updateReveal();
+                    if (running) requestAnimationFrame(frame); else lastT = 0;
+                }
+
+                function smoothTo(y) {
+                    target = Math.max(0, Math.min(maxScroll(), y));
+                    if (reduceMotion) {
+                        window.scrollTo(0, target);
+                        current = target;
+                        updateReveal();
+                        return;
+                    }
+                    if (!running) {
+                        current = window.scrollY;
+                        running = true;
+                        requestAnimationFrame(frame);
+                    }
+                }
+
+                function canScrollInside(node, dy) {
+                    while (node && node !== document.body && node !== document.documentElement) {
+                        if (node.nodeType === 1) {
+                            const oy = getComputedStyle(node).overflowY;
+                            if ((oy === 'auto' || oy === 'scroll') && node.scrollHeight > node.clientHeight + 1) {
+                                const atTop = node.scrollTop <= 0;
+                                const atBottom = node.scrollTop + node.clientHeight >= node.scrollHeight - 1;
+                                if ((dy < 0 && !atTop) || (dy > 0 && !atBottom)) return true;
+                            }
+                        }
+                        node = node.parentNode;
+                    }
+                    return false;
+                }
+
+                if (!reduceMotion) {
+                    window.addEventListener('wheel', function (e) {
+                        if (e.ctrlKey || e.defaultPrevented) return;
+                        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+                        let dy = e.deltaY;
+                        if (e.deltaMode === 1) dy *= 32;
+                        else if (e.deltaMode === 2) dy *= window.innerHeight;
+                        if (canScrollInside(e.target, dy)) return;
+                        e.preventDefault();
+                        if (!running) { current = window.scrollY; target = current; }
+                        target = Math.max(0, Math.min(maxScroll(), target + dy));
+                        if (!running) { running = true; requestAnimationFrame(frame); }
+                    }, { passive: false });
+                }
+
+                // Cuộn bằng bàn phím / kéo thanh cuộn: đồng bộ lại vị trí
+                window.addEventListener('scroll', function () {
+                    if (running && Math.abs(window.scrollY - current) > 3) running = false;
+                    if (!running) { current = target = window.scrollY; }
+                    updateReveal();
+                }, { passive: true });
+
+                window.addEventListener('resize', updateReveal);
+
+                /* ====== MENU "DỰ ÁN" → CUỘN TỚI THẺ BÀI ====== */
+                function docTop(el) {          // offsetTop cộng dồn: không bị ảnh hưởng bởi transform đang chạy
+                    let y = 0;
+                    while (el) { y += el.offsetTop; el = el.offsetParent; }
+                    return y;
+                }
+
+                function goToLesson(id) {
+                    const card = document.getElementById(id);
+                    if (!card) return false;
+                    smoothTo(docTop(card) - NAV_OFFSET - 20);
+                    return true;
+                }
+
+                const dd = document.getElementById('navProjects');
+                if (dd) dd.addEventListener('mouseleave', function () { dd.classList.remove('force-close'); });
+
+                /* ====== CHUYỂN TRANG MƯỢT ====== */
+                const root = document.documentElement;
+                let leaving = false;
+
+                function leaveTo(href) {
+                    if (leaving) return;
+                    leaving = true;
+                    root.classList.add('is-leaving');           // mờ dần ~0.22s rồi mới chuyển
+                    setTimeout(function () { window.location.href = href; }, 220);
+                }
+
+                // Quay lại bằng nút Back (trang lấy từ bộ nhớ đệm): bỏ trạng thái đang rời
+                window.addEventListener('pageshow', function (e) {
+                    if (e.persisted) {
+                        leaving = false;
+                        root.classList.remove('is-leaving');
+                        root.classList.add('is-ready');
+                    }
+                });
+
+                document.addEventListener('click', function (e) {
+                    const a = e.target.closest('a');
+                    if (!a) return;
+                    if (dd && dd.contains(a)) { dd.classList.add('force-close'); a.blur(); }
+
+                    // Đang ở trang Dự án và bấm bài trong menu: cuộn mượt tại chỗ.
+                    if (a.dataset.lesson) {
+                        const id = a.hash.replace('#', '');
+                        if (document.getElementById(id)) {
+                            e.preventDefault();
+                            try { history.pushState(null, '', '#' + id); } catch (err) { /* file:// */ }
+                            goToLesson(id);
+                            return;
+                        }
+                    }
+
+                    // Link sang trang khác trong web: mờ dần rồi chuyển
+                    if (reduceMotion || e.defaultPrevented || e.button !== 0 ||
+                        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (a.target === '_blank' || a.hasAttribute('download') || !a.getAttribute('href')) return;
+                    const url = new URL(a.href, window.location.href);
+                    if (url.protocol !== window.location.protocol || url.host !== window.location.host) return;
+                    if (a.dataset.scrollTop === 'true') {
+                        e.preventDefault();
+                        smoothTo(0);
+                        return;
+                    }
+                    if (url.pathname === window.location.pathname) {          // cùng trang
+                        if (!url.hash || url.hash === '#home' || url.hash === '#top') {
+                            e.preventDefault();
+                            smoothTo(0);
+                        } else {
+                            const targetEl = document.getElementById(url.hash.slice(1));
+                            if (targetEl) {
+                                e.preventDefault();
+                                smoothTo(docTop(targetEl) - NAV_OFFSET);
+                            }
+                        }
+                        return;
+                    }
+                    e.preventDefault();
+                    leaveTo(url.href);
+                });
+
+                window.addEventListener('popstate', function () {
+                    const id = window.location.hash.replace('#', '');
+                    if (/^bai\d+$/.test(id)) goToLesson(id);
+                });
+
+                /* ====== KHỞI TẠO ====== */
+                updateReveal();
+
+                function markReady() { root.classList.add('is-ready'); }
+                requestAnimationFrame(function () {
+                    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+                    Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 700); })]).then(function () {
+                        requestAnimationFrame(function () { requestAnimationFrame(markReady); });
+                    });
+                });
+
+                const initial = window.location.hash.replace('#', '');
+                if (/^bai\d+$/.test(initial) && document.getElementById(initial)) {
+                    // mở thẳng projects.html#baiN: chờ Tailwind áp style xong rồi cuộn tới thẻ
+                    window.addEventListener('load', function () {
+                        setTimeout(function () { goToLesson(initial); }, 80);
+                    });
+                }
+            })();
+    </script>
+</body>
+
+</html>

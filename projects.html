@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        /* Bật hiệu ứng chuyển trang. Nếu script lỗi, sau 1,5 giây trang vẫn tự hiện. */
+        document.documentElement.classList.add('js');
+        setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 1500);
+    </script>
+    <title>Dự án | Vũ Trung Kiên - Digital Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'spidey-red': '#E11D48',
+                        'spidey-crimson': '#DC143C',
+                        'spidey-bg': '#08090E',
+                    },
+                    fontFamily: {
+                        'sans-vn': ['Be Vietnam Pro', 'Montserrat', 'Segoe UI', 'Arial', 'sans-serif'],
+                        'playfair': ['Playfair Display', 'Times New Roman', 'serif'],
+                        'montserrat': ['Montserrat', 'Segoe UI', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: auto;
+        }
+
+        body {
+            background-color: #08090E;
+            color: #E5E7EB;
+            font-family: 'Be Vietnam Pro', 'Montserrat', 'Segoe UI', Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', 'Times New Roman', serif;
+        }
+
+        .font-montserrat {
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+        }
+
+        .font-sans-vn {
+            font-family: 'Be Vietnam Pro', 'Montserrat', 'Segoe UI', Arial, sans-serif;
+        }
+
+        /* Phông nền Spider-Man riêng cho trang Dự án */
+        .spiderman-page-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background-color: #08090E;
+            background-image:
+                linear-gradient(180deg, rgba(8, 9, 14, 0.38) 0%, rgba(10, 6, 10, 0.48) 55%, rgba(8, 9, 14, 0.68) 100%),
+                url('images/projects-bg.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+        /* Hiệu ứng hạt sáng đỏ/vàng nhẹ phía trên nền */
+        .spidey-embers {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .spidey-ember {
+            position: absolute;
+            bottom: -24px;
+            left: var(--x);
+            width: var(--size);
+            height: var(--size);
+            border-radius: 9999px;
+            background: var(--ember-color);
+            box-shadow: 0 0 10px var(--ember-glow);
+            filter: blur(var(--blur));
+            opacity: 0;
+            animation: emberRise var(--dur) linear var(--delay) infinite;
+        }
+
+        @keyframes emberRise {
+            0% {
+                transform: translate3d(0, 0, 0) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: var(--max-op);
+            }
+            85% {
+                opacity: var(--max-op);
+            }
+            100% {
+                transform: translate3d(var(--sway), -105vh, 0) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Menu thả xuống "Dự án" */
+        .nav-dd {
+            position: relative;
+        }
+
+        .nav-dd-panel {
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            width: 22rem;
+            padding-top: 0.9rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, 8px);
+            transition: opacity .25s ease, transform .25s ease, visibility .25s;
+        }
+
+        .nav-dd:hover .nav-dd-panel,
+        .nav-dd:focus-within .nav-dd-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0);
+        }
+
+        .nav-dd.force-close .nav-dd-panel {
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, 8px);
+        }
+
+        .nav-dd-list {
+            max-height: min(70vh, 26rem);
+            overflow-y: auto;
+        }
+
+        .nav-dd-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .nav-dd-list::-webkit-scrollbar-thumb {
+            background: rgba(225, 29, 72, 0.45);
+            border-radius: 8px;
+        }
+
+        /* Điều hướng giữa 3 trang */
+        .tab-link {
+            color: #9CA3AF;
+            white-space: nowrap;
+        }
+
+        .tab-link:hover,
+        .tab-link.active-tab {
+            color: #FFFFFF;
+            background: rgba(225, 29, 72, 0.16);
+            box-shadow: inset 0 0 0 1px rgba(244, 63, 94, 0.32);
+        }
+
+        /* Thanh sticky điều hướng nhanh 6 bài */
+        .projects-sticky-bar {
+            position: sticky;
+            top: 5rem;
+            z-index: 40;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .projects-sticky-bar.is-stuck {
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+        }
+
+        .quick-pill {
+            transition: all 0.2s ease;
+        }
+
+        .quick-pill.is-active {
+            background: linear-gradient(90deg, #DC143C, #E11D48);
+            color: #FFFFFF;
+            border-color: rgba(251, 113, 133, 0.65);
+            box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35);
+        }
+
+        /* Accordion chi tiết từng bài */
+        .project-item {
+            scroll-margin-top: 9.75rem;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .project-item.is-open {
+            border-color: rgba(244, 63, 94, 0.55);
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(225, 29, 72, 0.14);
+        }
+
+        .project-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        .project-item.is-open .project-panel {
+            grid-template-rows: 1fr;
+        }
+
+        .project-item.is-closing-fast .project-panel {
+            transition-duration: 0.01s;
+        }
+
+        .project-panel-inner {
+            overflow: hidden;
+        }
+
+        .project-chevron {
+            transition: transform 0.28s ease;
+        }
+
+        .project-item.is-open .project-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Thanh điều khiển nổi góc dưới khi đang mở bài */
+        .project-floating-dock {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translate(-50%, 1.5rem);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            z-index: 45;
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+        }
+
+        .project-floating-dock.is-visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translate(-50%, 0);
+        }
+
+        #dockStatusText.is-updating {
+            opacity: 0.4;
+        }
+
+        /* Hiệu ứng hiện dần và chuyển trang */
+        .reveal {
+            opacity: 0;
+            will-change: opacity, transform;
+        }
+
+        html.js body {
+            opacity: 0;
+        }
+
+        html.js.is-ready body {
+            opacity: 1;
+            transition: opacity .45s cubic-bezier(.22, .61, .36, 1);
+        }
+
+        html.js.is-ready.is-leaving body {
+            opacity: 0;
+            transition: opacity .22s ease-in;
+        }
+
+        html.js.is-ready .page-main {
+            animation: pageRise .6s cubic-bezier(.22, .61, .36, 1) both;
+        }
+
+        @keyframes pageRise {
+            from {
+                transform: translateY(16px);
+            }
+
+            to {
+                transform: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html.js body,
+            html.js.is-ready body,
+            html.js.is-ready.is-leaving body {
+                opacity: 1;
+                transition: none;
+            }
+
+            html.js.is-ready .page-main {
+                animation: none;
+            }
+
+            .nav-dd-panel,
+            .project-panel,
+            .project-floating-dock {
+                transition: none;
+            }
+
+            .spidey-ember {
+                display: none;
+            }
+        }
+
+        @media print {
+
+            nav,
+            .projects-sticky-bar,
+            .project-floating-dock,
+            .spidey-embers,
+            .spiderman-page-bg,
+            .print-hide {
+                display: none !important;
+            }
+
+            body {
+                background: #fff !important;
+                color: #111 !important;
+            }
+
+            .project-item {
+                background: #fff !important;
+                color: #111 !important;
+                border: 1px solid #ccc !important;
+                break-inside: avoid;
+                box-shadow: none !important;
+            }
+
+            .project-panel {
+                grid-template-rows: 1fr !important;
+            }
+        }
+    </style>
+    <noscript>
+        <style>
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .project-panel {
+                grid-template-rows: 1fr !important;
+            }
+        </style>
+    </noscript>
+</head>
+
+<body class="font-sans-vn antialiased selection:bg-rose-600 selection:text-white bg-[#08090E] text-gray-200">
+    <div class="spiderman-page-bg" aria-hidden="true"></div>
+    <div class="spidey-embers" id="spideyEmbers" aria-hidden="true"></div>
+
+    <!-- Navigation (dùng chung cho 3 trang) -->
+    <nav
+        class="site-header sticky top-0 z-50 bg-[#08090E]/85 backdrop-blur-md border-b border-red-500/20 shadow-lg transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex-shrink-0 font-playfair font-bold text-2xl text-white tracking-wide">
+                    Digital <span class="text-rose-500">Portfolio.</span>
+                </a>
+                <div class="flex items-center gap-2 md:gap-4 flex-wrap justify-end">
+                    <a href="index.html"
+                        class="tab-link px-4 py-2 rounded-full text-sm font-semibold transition-colors">Giới thiệu</a>
+                    <div class="nav-dd" id="navProjects">
+                        <a href="projects.html"
+                            class="tab-link px-4 py-2 rounded-full text-sm font-semibold transition-colors active-tab inline-flex items-center gap-1"
+                            aria-haspopup="true" aria-current="page">
+                            Dự án
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        <div class="nav-dd-panel">
+                            <ul
+                                class="nav-dd-list bg-[#12131C]/95 backdrop-blur-xl rounded-2xl border border-red-500/25 shadow-2xl py-2">
+                                <li><a href="projects.html#bai1" data-lesson="bai1"
+                                        class="flex items-baseline gap-3 px-5 py-3 text-sm text-gray-300 hover:bg-red-500/15 hover:text-white transition-colors duration-200"><span
+                                            class="font-bold text-rose-400 whitespace-nowrap">Bài 1</span><span>Thao tác
+                                            cơ bản với tệp và thư mục</span></a></li>
+                                <li><a href="projects.html#bai2" data-lesson="bai2"
+                                        class="flex items-baseline gap-3 px-5 py-3 text-sm text-gray-300 hover:bg-red-500/15 hover:text-white transition-colors duration-200"><span
+                                            class="font-bold text-rose-400 whitespace-nowrap">Bài 2</span><span>Đánh giá
+                                            thông tin học thuật</span></a></li>
+                                <li><a href="projects.html#bai3" data-lesson="bai3"
+                                        class="flex items-baseline gap-3 px-5 py-3 text-sm text-gray-300 hover:bg-red-500/15 hover:text-white transition-colors duration-200"><span
+                                            class="font-bold text-rose-400 whitespace-nowrap">Bài 3</span><span>Viết
+                                            Prompt cho tác vụ học tập</span></a></li>
+                                <li><a href="projects.html#bai4" data-lesson="bai4"
+                                        class="flex items-baseline gap-3 px-5 py-3 text-sm text-gray-300 hover:bg-red-500/15 hover:text-white transition-colors duration-200"><span
+                                            class="font-bold text-rose-400 whitespace-nowrap">Bài 4</span><span>Giao tiếp
+                                            &amp; hợp tác môi trường số</span></a></li>
+                                <li><a href="projects.html#bai5" data-lesson="bai5"
+                                        class="flex items-baseline gap-3 px-5 py-3 text-sm text-gray-300 hover:bg-red-500/15 hover:text-white transition-colors duration-200"><span
+                                            class="font-bold text-rose-400 whitespace-nowrap">Bài 5</span><span>Sử dụng AI
+                                            tạo sinh hỗ trợ sáng tạo</span></a></li>
+                                <li><a href="projects.html#bai6" data-lesson="bai6"
+                                        class="flex items-baseline gap-3 px-5 py-3 text-sm text-gray-300 hover:bg-red-500/15 hover:text-white transition-colors duration-200"><span
+                                            class="font-bold text-rose-400 whitespace-nowrap">Bài 6</span><span>AI có
+                                            trách nhiệm &amp; liêm chính</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <a href="conclusion.html"
+                        class="tab-link px-4 py-2 rounded-full text-sm font-semibold transition-colors">Tổng kết</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-main">
+        <!-- Phần đầu trang Dự án -->
+        <section class="pt-14 pb-8 bg-transparent">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0d0e16]/80 border border-rose-500/40 mb-4 backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                    <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-rose-400">
+                        06 BÀI TẬP THỰC HÀNH
+                    </span>
+                </div>
+                <h1
+                    class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+                    Dự án &amp; Bài tập thực hành
+                </h1>
+                <p
+                    class="text-gray-200 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+                    Tổng hợp 06 sản phẩm thực hành học phần <span class="text-rose-400 font-semibold">Nhập môn Công nghệ
+                        số và Ứng dụng Trí tuệ Nhân tạo</span>. Chọn từng bài bên dưới để xem mục tiêu, quy trình
+                    thực hiện và mở minh chứng.
+                </p>
+            </div>
+        </section>
+
+        <!-- Thanh điều hướng nhanh cố định (Quick Jump Bar + Mở rộng tất cả + In PDF) -->
+        <div id="projectsStickyBar"
+            class="projects-sticky-bar bg-[#0b0c13]/88 backdrop-blur-md border-y border-white/10 py-3">
+            <div class="max-w-5xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 overflow-x-auto py-0.5">
+                    <a href="#bai1" data-project-jump="bai1"
+                        class="quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 border border-white/10 hover:border-rose-500/45 hover:text-white whitespace-nowrap">
+                        Bài 01
+                    </a>
+                    <a href="#bai2" data-project-jump="bai2"
+                        class="quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 border border-white/10 hover:border-rose-500/45 hover:text-white whitespace-nowrap">
+                        Bài 02
+                    </a>
+                    <a href="#bai3" data-project-jump="bai3"
+                        class="quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 border border-white/10 hover:border-rose-500/45 hover:text-white whitespace-nowrap">
+                        Bài 03
+                    </a>
+                    <a href="#bai4" data-project-jump="bai4"
+                        class="quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 border border-white/10 hover:border-rose-500/45 hover:text-white whitespace-nowrap">
+                        Bài 04
+                    </a>
+                    <a href="#bai5" data-project-jump="bai5"
+                        class="quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 border border-white/10 hover:border-rose-500/45 hover:text-white whitespace-nowrap">
+                        Bài 05
+                    </a>
+                    <a href="#bai6" data-project-jump="bai6"
+                        class="quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 border border-white/10 hover:border-rose-500/45 hover:text-white whitespace-nowrap">
+                        Bài 06
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-2.5 ml-auto">
+                    <button type="button" id="toggleAllProjects" data-expanded="false"
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 hover:text-white text-xs sm:text-sm font-semibold transition-colors">
+                        <span class="toggle-all-label">Mở rộng tất cả</span>
+                    </button>
+                    <button type="button" onclick="window.print()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-gray-300 hover:text-white text-xs sm:text-sm font-medium transition-colors"
+                        title="In hoặc xuất toàn bộ 6 bài ra PDF">
+                        <span>In PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Danh sách 6 bài tập dạng Accordion -->
+        <section id="projects" class="py-12 lg:py-16 bg-transparent">
+            <div class="max-w-5xl mx-auto px-4 sm:px-8 space-y-5">
+
+                <!-- BÀI 01 -->
+                <article id="bai1"
+                    class="project-item reveal bg-[#0d0e16]/86 backdrop-blur-md rounded-2xl border border-white/15 shadow-[0_16px_45px_rgba(0,0,0,0.7)] overflow-hidden">
+                    <button type="button" aria-expanded="false" aria-controls="panel-bai1"
+                        class="project-trigger w-full text-left p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-red-950/75 border border-rose-500/40 text-rose-300 text-xs font-bold tracking-wider">
+                                    BÀI 01
+                                </span>
+                                <span class="text-xs font-medium text-gray-400">Kỹ năng tin học cơ bản</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">
+                                Thao tác cơ bản với tệp và thư mục
+                            </h2>
+                            <p class="text-sm text-gray-300">
+                                Tổ chức hệ thống tệp tin, cây thư mục lưu trữ khoa học và quy tắc đặt tên chuẩn trên
+                                Windows &amp; Google Drive.
+                            </p>
+                        </div>
+                        <div
+                            class="flex items-center gap-2 text-rose-400 font-semibold text-sm flex-shrink-0 sm:pl-4">
+                            <span class="project-action-text">Xem chi tiết</span>
+                            <svg class="project-chevron w-5 h-5" viewBox="0 0 20 20" fill="currentColor"
+                                aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </button>
+
+                    <div id="panel-bai1" class="project-panel" inert>
+                        <div class="project-panel-inner">
+                            <div class="px-6 sm:px-7 pb-7 pt-2 border-t border-white/10 space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4">
+                                    <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+                                        <h3
+                                            class="text-xs font-bold uppercase tracking-[0.14em] text-rose-400 mb-2.5 flex items-center gap-2">
+                                            <span>🎯</span> Mục tiêu bài tập
+                                        </h3>
+                                        <p class="text-sm sm:text-[15px] text-gray-300 leading-relaxed">
+                                            Nắm vững các thao tác quản lý tệp tin và thư mục cơ bản trên hệ điều hành
+                                            Windows, hình thành thói quen đặt tên tệp rõ ràng và sắp xếp dữ liệu học
+                                            tập khoa học để dễ tìm kiếm và sao lưu.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+                                        <h3
+                                            class="text-xs font-bold uppercase tracking-[0.14em] text-rose-400 mb-2.5 flex items-center gap-2">
+                                            <span>📝</span> Tóm tắt quá trình thực hiện
+                                        </h3>
+                                        <ul class="text-sm sm:text-[15px] text-gray-300 space-y-1.5 list-disc pl-5">
+                                            <li>Thực hành tạo mới, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp
+                                                tin.</li>
+                                            <li>Thiết kế cây thư mục phân cấp theo môn học và từng tuần thực hành.</li>
+                                            <li>Đồng bộ hóa thư mục và phân quyền chia sẻ tài liệu trực tuyến.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/10">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Windows
+                                            Explorer</span>
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Cây
+                                            thư mục</span>
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Quản
+                                            lý dữ liệu số</span>
+                                    </div>
+                                    <a href="https://drive.google.com/file/d/1wYTPZ7bHoF_gtyYLrzwYsLPCIBlleSBP/view?usp=sharing"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#DC143C] to-[#E11D48] hover:from-[#E11D48] hover:to-[#F43F5E] text-white text-sm font-semibold shadow-lg transition-all flex-shrink-0">
+                                        <span>Xem minh chứng (Google Drive)</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BÀI 02 -->
+                <article id="bai2"
+                    class="project-item reveal bg-[#0d0e16]/86 backdrop-blur-md rounded-2xl border border-white/15 shadow-[0_16px_45px_rgba(0,0,0,0.7)] overflow-hidden">
+                    <button type="button" aria-expanded="false" aria-controls="panel-bai2"
+                        class="project-trigger w-full text-left p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-red-950/75 border border-rose-500/40 text-rose-300 text-xs font-bold tracking-wider">
+                                    BÀI 02
+                                </span>
+                                <span class="text-xs font-medium text-gray-400">Kỹ năng nghiên cứu số</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">
+                                Đánh giá thông tin học thuật
+                            </h2>
+                            <p class="text-sm text-gray-300">
+                                Tìm kiếm, sàng lọc và thẩm định độ tin cậy của các tài liệu khoa học về chủ đề Machine
+                                Learning.
+                            </p>
+                        </div>
+                        <div
+                            class="flex items-center gap-2 text-rose-400 font-semibold text-sm flex-shrink-0 sm:pl-4">
+                            <span class="project-action-text">Xem chi tiết</span>
+                            <svg class="project-chevron w-5 h-5" viewBox="0 0 20 20" fill="currentColor"
+                                aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </button>
+
+                    <div id="panel-bai2" class="project-panel" inert>
+                        <div class="project-panel-inner">
+                            <div class="px-6 sm:px-7 pb-7 pt-2 border-t border-white/10 space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4">
+                                    <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+                                        <h3
+                                            class="text-xs font-bold uppercase tracking-[0.14em] text-rose-400 mb-2.5 flex items-center gap-2">
+                                            <span>🎯</span> Mục tiêu bài tập
+                                        </h3>
+                                        <p class="text-sm sm:text-[15px] text-gray-300 leading-relaxed">
+                                            Phát triển kỹ năng tìm kiếm tài liệu học thuật chuẩn xác, sàng lọc nguồn tin
+                                            và đánh giá mức độ uy tín của các công trình nghiên cứu khoa học về Machine
+                                            Learning.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+                                        <h3
+                                            class="text-xs font-bold uppercase tracking-[0.14em] text-rose-400 mb-2.5 flex items-center gap-2">
+                                            <span>📝</span> Tóm tắt quá trình thực hiện
+                                        </h3>
+                                        <ul class="text-sm sm:text-[15px] text-gray-300 space-y-1.5 list-disc pl-5">
+                                            <li>Tra cứu và chọn lọc 4 tài liệu khoa học chuyên ngành.</li>
+                                            <li>Lập bảng đánh giá chuyên sâu dựa trên 5 tiêu chí uy tín (tác giả, nhà
+                                                xuất bản, tính cập nhật, bằng chứng khoa học, tính khách quan).</li>
+                                            <li>Chuẩn hóa thông tin trích dẫn học thuật theo chuẩn Harvard/APA.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/10">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Google
+                                            Scholar</span>
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">5
+                                            tiêu chí đánh giá</span>
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Trích
+                                            dẫn Harvard/APA</span>
+                                    </div>
+                                    <a href="https://drive.google.com/file/d/1h-a0w6WMEj6YASdJvIaLxCRexYDlC1i2/view?usp=sharing"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#DC143C] to-[#E11D48] hover:from-[#E11D48] hover:to-[#F43F5E] text-white text-sm font-semibold shadow-lg transition-all flex-shrink-0">
+                                        <span>Xem minh chứng (Google Drive)</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BÀI 03 -->
+                <article id="bai3"
+                    class="project-item reveal bg-[#0d0e16]/86 backdrop-blur-md rounded-2xl border border-white/15 shadow-[0_16px_45px_rgba(0,0,0,0.7)] overflow-hidden">
+                    <button type="button" aria-expanded="false" aria-controls="panel-bai3"
+                        class="project-trigger w-full text-left p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-red-950/75 border border-rose-500/40 text-rose-300 text-xs font-bold tracking-wider">
+                                    BÀI 03
+                                </span>
+                                <span class="text-xs font-medium text-gray-400">Prompt Engineering</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">
+                                Viết Prompt cho tác vụ học tập
+                            </h2>
+                            <p class="text-sm text-gray-300">
+                                Ứng dụng kỹ thuật Prompt Engineering để tối ưu hóa truy vấn AI với chủ đề Triết học Mác
+                                – Lênin.
+                            </p>
+                        </div>
+                        <div
+                            class="flex items-center gap-2 text-rose-400 font-semibold text-sm flex-shrink-0 sm:pl-4">
+                            <span class="project-action-text">Xem chi tiết</span>
+                            <svg class="project-chevron w-5 h-5" viewBox="0 0 20 20" fill="currentColor"
+                                aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </button>
+
+                    <div id="panel-bai3" class="project-panel" inert>
+                        <div class="project-panel-inner">
+                            <div class="px-6 sm:px-7 pb-7 pt-2 border-t border-white/10 space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4">
+                                    <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+                                        <h3
+                                            class="text-xs font-bold uppercase tracking-[0.14em] text-rose-400 mb-2.5 flex items-center gap-2">
+                                            <span>🎯</span> Mục tiêu bài tập
+                                        </h3>
+                                        <p class="text-sm sm:text-[15px] text-gray-300 leading-relaxed">
+                                            Ứng dụng kỹ thuật Prompt Engineering để thiết kế câu lệnh rõ bối cảnh, vai
+                                            trò và định dạng đầu ra, giúp khai thác hiệu quả trí tuệ nhân tạo cho việc
+                                            ôn tập và hệ thống hóa kiến thức.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+                                        <h3
+                                            class="text-xs font-bold uppercase tracking-[0.14em] text-rose-400 mb-2.5 flex items-center gap-2">
+                                            <span>📝</span> Tóm tắt quá trình thực hiện
+                                        </h3>
+                                        <ul class="text-sm sm:text-[15px] text-gray-300 space-y-1.5 list-disc pl-5">
+                                            <li>So sánh chất lượng câu trả lời giữa prompt sơ khai và prompt có cấu
+                                                trúc.</li>
+                                            <li>Áp dụng Role-prompting, Few-shot và ràng buộc đầu ra cho môn Triết học
+                                                Mác – Lênin.</li>
+                                            <li>Phản hồi và tinh chỉnh nhiều vòng để loại bỏ nội dung dư thừa.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/10">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Role-prompting</span>
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Few-shot</span>
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Tinh
+                                            chỉnh truy vấn</span>
+                                    </div>
+                                    <a href="https://drive.google.com/file/d/1wvueyVhZjeKHlsF6-Hy0XUSAV7f3CLqx/view?usp=sharing"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#DC143C] to-[#E11D48] hover:from-[#E11D48] hover:to-[#F43F5E] text-white text-sm font-semibold shadow-lg transition-all flex-shrink-0">
+                                        <span>Xem minh chứng (Google Drive)</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BÀI 04 -->
+                <article id="bai4"
+                    class="project-item reveal bg-[#0d0e16]/86 backdrop-blur-md rounded-2xl border border-white/15 shadow-[0_16px_45px_rgba(0,0,0,0.7)] overflow-hidden">
+                    <button type="button" aria-expanded="false" aria-controls="panel-bai4"
+                        class="project-trigger w-full text-left p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-red-950/75 border border-rose-500/40 text-rose-300 text-xs font-bold tracking-wider">
+                                    BÀI 04
+                                </span>
+                                <span class="text-xs font-medium text-gray-400">Quản trị dự án số</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">
+                                Giao tiếp &amp; hợp tác môi trường số
+                            </h2>
+                            <p class="text-sm text-gray-300">
+                                Điều phối công việc, quản lý tiến độ và cộng tác trực tuyến qua Trello, Google Docs và
+                                Google Drive.
+                            </p>
+                        </div>
+                        <div
+                            class="flex items-center gap-2 text-rose-400 font-semibold text-sm flex-shrink-0 sm:pl-4">
+                            <span class="project-action-text">Xem chi tiết</span>
+                            <svg class="project-chevron w-5 h-5" viewBox="0 0 20 20" fill="currentColor"
+                                aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </button>
+
+                    <div id="panel-bai4" class="project-panel" inert>
+                        <div class="project-panel-inner">
+                            <div class="px-6 sm:px-7 pb-7 pt-2 border-t border-white/10 space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4">
+                                    <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+                                        <h3
+                                            class="text-xs font-bold uppercase tracking-[0.14em] text-rose-400 mb-2.5 flex items-center gap-2">
+                                            <span>🎯</span> Mục tiêu bài tập
+                                        </h3>
+                                        <p class="text-sm sm:text-[15px] text-gray-300 leading-relaxed">
+                                            Phối hợp nhịp nhàng các nền tảng làm việc nhóm trực tuyến để trao đổi ý
+                                            tưởng, phân công đầu việc, theo dõi hạn hoàn thành và quản lý tài nguyên
+                                            chung hiệu quả.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+                                        <h3
+                                            class="text-xs font-bold uppercase tracking-[0.14em] text-rose-400 mb-2.5 flex items-center gap-2">
+                                            <span>📝</span> Tóm tắt quá trình thực hiện
+                                        </h3>
+                                        <ul class="text-sm sm:text-[15px] text-gray-300 space-y-1.5 list-disc pl-5">
+                                            <li>Lập bảng Trello chia giai đoạn, gắn nhãn, thành viên và deadline cụ thể.
+                                            </li>
+                                            <li>Phân quyền chỉnh sửa/nhận xét tài liệu chung trên Google Docs &amp;
+                                                Google Drive.</li>
+                                            <li>Triển khai hoàn thiện dự án nhóm chủ đề "AI và Công nghệ số".</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/10">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Trello</span>
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Google
+                                            Docs &amp; Drive</span>
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Cộng
+                                            tác nhóm</span>
+                                    </div>
+                                    <a href="https://drive.google.com/file/d/1uR0D2YRqoVsyM5bux2lzsxbAHWECDDCt/view?usp=sharing"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#DC143C] to-[#E11D48] hover:from-[#E11D48] hover:to-[#F43F5E] text-white text-sm font-semibold shadow-lg transition-all flex-shrink-0">
+                                        <span>Xem minh chứng (Google Drive)</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BÀI 05 -->
+                <article id="bai5"
+                    class="project-item reveal bg-[#0d0e16]/86 backdrop-blur-md rounded-2xl border border-white/15 shadow-[0_16px_45px_rgba(0,0,0,0.7)] overflow-hidden">
+                    <button type="button" aria-expanded="false" aria-controls="panel-bai5"
+                        class="project-trigger w-full text-left p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-red-950/75 border border-rose-500/40 text-rose-300 text-xs font-bold tracking-wider">
+                                    BÀI 05
+                                </span>
+                                <span class="text-xs font-medium text-gray-400">Sáng tạo nội dung</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">
+                                Sử dụng AI tạo sinh hỗ trợ sáng tạo
+                            </h2>
+                            <p class="text-sm text-gray-300">
+                                Kết hợp ChatGPT, Midjourney và Canva để thiết kế cẩm nang "Ứng dụng AI trong dịch thuật
+                                văn hóa".
+                            </p>
+                        </div>
+                        <div
+                            class="flex items-center gap-2 text-rose-400 font-semibold text-sm flex-shrink-0 sm:pl-4">
+                            <span class="project-action-text">Xem chi tiết</span>
+                            <svg class="project-chevron w-5 h-5" viewBox="0 0 20 20" fill="currentColor"
+                                aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </button>
+
+                    <div id="panel-bai5" class="project-panel" inert>
+                        <div class="project-panel-inner">
+                            <div class="px-6 sm:px-7 pb-7 pt-2 border-t border-white/10 space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4">
+                                    <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+                                        <h3
+                                            class="text-xs font-bold uppercase tracking-[0.14em] text-rose-400 mb-2.5 flex items-center gap-2">
+                                            <span>🎯</span> Mục tiêu bài tập
+                                        </h3>
+                                        <p class="text-sm sm:text-[15px] text-gray-300 leading-relaxed">
+                                            Làm chủ quy trình phối hợp các công cụ AI tạo sinh văn bản và hình ảnh để
+                                            gia tăng hiệu suất biên tập nội dung và thiết kế ấn phẩm đa phương tiện.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+                                        <h3
+                                            class="text-xs font-bold uppercase tracking-[0.14em] text-rose-400 mb-2.5 flex items-center gap-2">
+                                            <span>📝</span> Tóm tắt quá trình thực hiện
+                                        </h3>
+                                        <ul class="text-sm sm:text-[15px] text-gray-300 space-y-1.5 list-disc pl-5">
+                                            <li>Dùng ChatGPT lên khung nội dung cô đọng và biên tập thông điệp từng
+                                                mục.</li>
+                                            <li>Tạo hình ảnh minh họa bằng AI (Midjourney) phù hợp với chủ đề văn hóa.
+                                            </li>
+                                            <li>Hoàn thiện dàn trang cẩm nang "Ứng dụng AI trong dịch thuật văn hóa"
+                                                trên Canva.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/10">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">ChatGPT</span>
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Midjourney</span>
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Canva</span>
+                                    </div>
+                                    <a href="https://drive.google.com/file/d/11myhA6b0Wct6P7y16eCkvWX5SA8JP1IL/view?usp=sharing"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#DC143C] to-[#E11D48] hover:from-[#E11D48] hover:to-[#F43F5E] text-white text-sm font-semibold shadow-lg transition-all flex-shrink-0">
+                                        <span>Xem minh chứng (Google Drive)</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BÀI 06 -->
+                <article id="bai6"
+                    class="project-item reveal bg-[#0d0e16]/86 backdrop-blur-md rounded-2xl border border-white/15 shadow-[0_16px_45px_rgba(0,0,0,0.7)] overflow-hidden">
+                    <button type="button" aria-expanded="false" aria-controls="panel-bai6"
+                        class="project-trigger w-full text-left p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-red-950/75 border border-rose-500/40 text-rose-300 text-xs font-bold tracking-wider">
+                                    BÀI 06
+                                </span>
+                                <span class="text-xs font-medium text-gray-400">Đạo đức học thuật</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">
+                                AI có trách nhiệm &amp; liêm chính
+                            </h2>
+                            <p class="text-sm text-gray-300">
+                                Phân tích ranh giới liêm chính học thuật và xây dựng bộ 5 nguyên tắc cá nhân khi sử dụng
+                                trí tuệ nhân tạo.
+                            </p>
+                        </div>
+                        <div
+                            class="flex items-center gap-2 text-rose-400 font-semibold text-sm flex-shrink-0 sm:pl-4">
+                            <span class="project-action-text">Xem chi tiết</span>
+                            <svg class="project-chevron w-5 h-5" viewBox="0 0 20 20" fill="currentColor"
+                                aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </button>
+
+                    <div id="panel-bai6" class="project-panel" inert>
+                        <div class="project-panel-inner">
+                            <div class="px-6 sm:px-7 pb-7 pt-2 border-t border-white/10 space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4">
+                                    <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+                                        <h3
+                                            class="text-xs font-bold uppercase tracking-[0.14em] text-rose-400 mb-2.5 flex items-center gap-2">
+                                            <span>🎯</span> Mục tiêu bài tập
+                                        </h3>
+                                        <p class="text-sm sm:text-[15px] text-gray-300 leading-relaxed">
+                                            Nhận diện rõ ranh giới giữa việc dùng AI làm công cụ hỗ trợ tư duy với các
+                                            hành vi sao chép, gian lận học thuật, qua đó hình thành thói quen kiểm chứng
+                                            và minh bạch khi sử dụng AI.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+                                        <h3
+                                            class="text-xs font-bold uppercase tracking-[0.14em] text-rose-400 mb-2.5 flex items-center gap-2">
+                                            <span>📝</span> Tóm tắt quá trình thực hiện
+                                        </h3>
+                                        <ul class="text-sm sm:text-[15px] text-gray-300 space-y-1.5 list-disc pl-5">
+                                            <li>Nghiên cứu chính sách và quy định sử dụng AI của trường đại học.</li>
+                                            <li>Xây dựng bộ 5 nguyên tắc vàng: không nộp nguyên bản AI, bảo vệ dữ liệu
+                                                cá nhân, trích dẫn trung thực, kiểm chứng ảo giác AI và giữ tư duy phản
+                                                biện.</li>
+                                            <li>Tổng hợp báo cáo và minh chứng thực hành cá nhân.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/10">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Liêm
+                                            chính học thuật</span>
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">5
+                                            nguyên tắc vàng</span>
+                                        <span
+                                            class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Kiểm
+                                            chứng thông tin</span>
+                                    </div>
+                                    <a href="https://drive.google.com/file/d/1unzPrIpVQC89QFmPWraLGpqSKp3G01HD/view?usp=sharing"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#DC143C] to-[#E11D48] hover:from-[#E11D48] hover:to-[#F43F5E] text-white text-sm font-semibold shadow-lg transition-all flex-shrink-0">
+                                        <span>Xem minh chứng (Google Drive)</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Nút điều hướng cuối danh sách -->
+                <div class="pt-8 text-center flex flex-wrap items-center justify-center gap-4 print-hide">
+                    <a href="index.html"
+                        class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#0d0e16]/85 backdrop-blur-md text-white font-semibold border border-white/15 hover:border-rose-400/70 hover:-translate-y-0.5 transition-all duration-300">
+                        <span>&larr; Về trang Giới thiệu</span>
+                    </a>
+                    <a href="conclusion.html"
+                        class="inline-flex items-center gap-2 px-9 py-3.5 rounded-full bg-gradient-to-r from-[#DC143C] to-[#E11D48] hover:from-[#E11D48] hover:to-[#F43F5E] text-white font-semibold shadow-[0_10px_28px_rgba(225,29,72,0.38)] hover:shadow-[0_14px_34px_rgba(225,29,72,0.55)] hover:-translate-y-0.5 transition-all duration-300">
+                        <span>Xem Tổng Kết</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Thanh điều khiển nổi khi đang mở chi tiết bài -->
+    <div id="projectFloatingDock" class="project-floating-dock" aria-hidden="true" inert>
+        <div
+            class="flex items-center gap-2 sm:gap-3 px-4 py-2 rounded-full bg-[#0d0e16]/95 backdrop-blur-xl border border-rose-500/40 shadow-[0_16px_40px_rgba(0,0,0,0.85)]">
+            <button type="button" id="dockPrevBtn"
+                class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold text-gray-200 hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none transition-colors">
+                &larr; Trước
+            </button>
+            <span id="dockStatusText" class="text-xs font-bold text-rose-400 px-2 transition-opacity">Bài 01 / 06</span>
+            <button type="button" id="dockNextBtn"
+                class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold text-gray-200 hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none transition-colors">
+                Tiếp &rarr;
+            </button>
+            <span class="w-px h-4 bg-white/15" aria-hidden="true"></span>
+            <button type="button" id="dockCollapseBtn"
+                class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold text-rose-300 hover:bg-rose-500/20 transition-colors">
+                Thu gọn
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer đồng bộ -->
+    <footer class="bg-[#08090E]/88 backdrop-blur-md pt-12 pb-8 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-8 pb-8">
+                <div>
+                    <div class="flex items-center gap-4 mb-5">
+                        <div
+                            class="w-11 h-11 rounded-xl bg-white/95 p-1.5 flex items-center justify-center shadow-md flex-shrink-0">
+                            <img src="images/vnu-logo.png" alt="Logo ĐHQGHN" class="w-full h-full object-contain">
+                        </div>
+                        <div class="h-8 w-px bg-white/15"></div>
+                        <div>
+                            <p class="text-sm font-extrabold uppercase tracking-[0.12em] text-white">
+                                DIGITAL PORTFOLIO
+                            </p>
+                            <p class="text-[11px] font-medium uppercase tracking-[0.08em] text-gray-400">
+                                NHẬP MÔN CÔNG NGHỆ SỐ VÀ ỨNG DỤNG TRÍ TUỆ NHÂN TẠO
+                            </p>
+                        </div>
+                    </div>
+                    <p class="text-base font-bold text-white mb-1">Vũ Trung Kiên</p>
+                    <p class="text-sm text-gray-400">Quản lý thông tin · Lớp K70 QLTTA</p>
+                </div>
+
+                <div class="flex flex-col md:items-end gap-4">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <a href="index.html"
+                            class="px-5 py-2 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/15 hover:border-rose-500/45 text-sm font-medium text-gray-200 hover:text-white transition-colors">
+                            Giới thiệu
+                        </a>
+                        <a href="#top" data-scroll-top="true"
+                            class="px-5 py-2 rounded-full bg-rose-500/20 border border-rose-500/45 text-sm font-medium text-white transition-colors">
+                            Dự án
+                        </a>
+                        <a href="conclusion.html"
+                            class="px-5 py-2 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/15 hover:border-rose-500/45 text-sm font-medium text-gray-200 hover:text-white transition-colors">
+                            Tổng kết
+                        </a>
+                    </div>
+                    <a href="#top" data-scroll-top="true"
+                        class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-300 hover:text-white transition-colors">
+                        <span>Lên đầu trang</span>
+                        <span aria-hidden="true">&uarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div
+                class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-gray-400">
+                <p>© 2026 Digital Portfolio — Vũ Trung Kiên.</p>
+                <p>Ngành Quản lý thông tin · ĐH Khoa học Xã hội và Nhân văn</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script: Accordion 6 bài, Quick Jump, Floating Dock, Embers, Cuộn mượt & Chuyển trang mượt -->
+    <script>
+        (function () {
+            'use strict';
+
+            const NAV_OFFSET = 80;
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const header = document.querySelector('.site-header');
+            const stickyBar = document.getElementById('projectsStickyBar');
+
+            /* ====== HIỆU ỨNG HẠT SÁNG ĐỎ/VÀNG NHẸ ====== */
+            const embersRoot = document.getElementById('spideyEmbers');
+            if (embersRoot && !reduceMotion) {
+                const parts = [];
+                for (let i = 0; i < 20; i += 1) {
+                    const isGold = i % 4 === 0;
+                    const isFar = i % 3 === 0;
+                    const size = isFar ? (2.2 + (i % 3) * 0.5).toFixed(1) : (3 + (i % 4) * 0.9).toFixed(1);
+                    const xBase = 4 + ((i * 41) % 92);
+                    const dur = (7 + (i % 6) * 1.2).toFixed(2);
+                    const delay = (-((i * 1.37) % 10)).toFixed(2);
+                    const sway = ((i % 2 === 0 ? 1 : -1) * (10 + (i % 5) * 5)).toFixed(0);
+                    const maxOp = isFar ? '0.40' : '0.68';
+                    const blur = isFar ? '1px' : '0px';
+                    const color = isGold ? '#FFD166' : '#FF2A4B';
+                    const glow = isGold ? 'rgba(212, 175, 55, 0.85)' : 'rgba(225, 29, 72, 0.85)';
+                    parts.push(
+                        `<span class="spidey-ember" style="--x:${xBase}%;--size:${size}px;--dur:${dur}s;--delay:${delay}s;--sway:${sway}px;--max-op:${maxOp};--blur:${blur};--ember-color:${color};--ember-glow:${glow}"></span>`
+                    );
+                }
+                embersRoot.innerHTML = parts.join('');
+            }
+
+            /* ====== HIỆN DẦN THEO CUỘN ====== */
+            const revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+            function updateReveal() {
+                const vh = window.innerHeight;
+                const start = vh * 0.98;
+                const span = vh * 0.25;
+                for (let i = 0; i < revealEls.length; i++) {
+                    const el = revealEls[i];
+                    const r = el.getBoundingClientRect();
+                    if (r.width === 0 && r.height === 0) continue;
+                    let p = 1;
+                    if (!reduceMotion) {
+                        const baseTop = r.top - (el._shift || 0);
+                        p = (start - baseTop) / span;
+                        p = p < 0 ? 0 : (p > 1 ? 1 : p);
+                    }
+                    const shift = (1 - p) * 28;
+                    el._shift = shift;
+                    el.style.opacity = p.toFixed(3);
+                    el.style.transform = p >= 1 ? 'none' : 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
+                }
+            }
+
+            window.addEventListener('scroll', updateReveal, { passive: true });
+            window.addEventListener('resize', updateReveal);
+            updateReveal();
+
+            /* ====== ACCORDION 6 BÀI TẬP ====== */
+            const itemsArray = Array.from(document.querySelectorAll('.project-item'));
+            const toggleAllBtn = document.getElementById('toggleAllProjects');
+            const quickJumpLinks = document.querySelectorAll('[data-project-jump]');
+            const floatingDock = document.getElementById('projectFloatingDock');
+            const dockPrevBtn = document.getElementById('dockPrevBtn');
+            const dockNextBtn = document.getElementById('dockNextBtn');
+            const dockCollapseBtn = document.getElementById('dockCollapseBtn');
+            const dockStatusText = document.getElementById('dockStatusText');
+            let activeProjectIndex = -1;
+
+            function setProjectState(item, shouldOpen) {
+                const trigger = item.querySelector('.project-trigger');
+                const panel = item.querySelector('.project-panel');
+                const actionText = item.querySelector('.project-action-text');
+                if (!trigger || !panel) return;
+
+                item.classList.toggle('is-open', shouldOpen);
+                trigger.setAttribute('aria-expanded', String(shouldOpen));
+                panel.inert = !shouldOpen;
+
+                if (actionText) {
+                    actionText.textContent = shouldOpen ? 'Thu gọn' : 'Xem chi tiết';
+                }
+            }
+
+            function syncQuickPills() {
+                quickJumpLinks.forEach((link) => {
+                    const targetId = link.getAttribute('data-project-jump');
+                    const targetItem = targetId ? document.getElementById(targetId) : null;
+                    link.classList.toggle('is-active', Boolean(targetItem && targetItem.classList.contains('is-open')));
+                });
+            }
+
+            function syncFloatingDock() {
+                if (!floatingDock) return;
+                const openIndices = itemsArray
+                    .map((item, idx) => (item.classList.contains('is-open') ? idx : -1))
+                    .filter((idx) => idx !== -1);
+
+                if (openIndices.length === 0) {
+                    floatingDock.classList.remove('is-visible');
+                    floatingDock.setAttribute('aria-hidden', 'true');
+                    floatingDock.inert = true;
+                    activeProjectIndex = -1;
+                    return;
+                }
+
+                if (!openIndices.includes(activeProjectIndex)) {
+                    activeProjectIndex = openIndices[0];
+                }
+
+                floatingDock.classList.add('is-visible');
+                floatingDock.setAttribute('aria-hidden', 'false');
+                floatingDock.inert = false;
+                const total = itemsArray.length;
+                if (dockStatusText) {
+                    const nextText =
+                        openIndices.length === total
+                            ? `Mở tất cả (${total})`
+                            : `Bài ${String(activeProjectIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+                    if (dockStatusText.textContent !== nextText) {
+                        dockStatusText.classList.add('is-updating');
+                        setTimeout(() => {
+                            dockStatusText.textContent = nextText;
+                            dockStatusText.classList.remove('is-updating');
+                        }, 100);
+                    }
+                }
+
+                if (dockPrevBtn) dockPrevBtn.disabled = activeProjectIndex <= 0;
+                if (dockNextBtn) dockNextBtn.disabled = activeProjectIndex >= total - 1;
+            }
+
+            function syncToggleAllButton() {
+                syncQuickPills();
+                syncFloatingDock();
+                if (!toggleAllBtn) return;
+                const allOpen = itemsArray.every((item) => item.classList.contains('is-open'));
+                toggleAllBtn.dataset.expanded = String(allOpen);
+                const label = toggleAllBtn.querySelector('.toggle-all-label');
+                if (label) {
+                    label.textContent = allOpen ? 'Thu gọn tất cả' : 'Mở rộng tất cả';
+                }
+            }
+
+            function scrollToProject(item) {
+                const headerHeight = header ? header.offsetHeight : NAV_OFFSET;
+                const barHeight = stickyBar ? stickyBar.offsetHeight : 0;
+                const top = item.getBoundingClientRect().top + window.scrollY - headerHeight - barHeight - 16;
+                window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+            }
+
+            function openSingleProject(targetItem, shouldScroll = true) {
+                const otherOpenItems = itemsArray.filter(
+                    (item) => item !== targetItem && item.classList.contains('is-open')
+                );
+                activeProjectIndex = itemsArray.indexOf(targetItem);
+
+                if (otherOpenItems.length > 0) {
+                    otherOpenItems.forEach((item) => {
+                        item.classList.add('is-closing-fast');
+                        setProjectState(item, false);
+                    });
+                    void targetItem.offsetHeight;
+                    otherOpenItems.forEach((item) => item.classList.remove('is-closing-fast'));
+                }
+
+                setProjectState(targetItem, true);
+                syncToggleAllButton();
+
+                if (shouldScroll) {
+                    requestAnimationFrame(() => {
+                        scrollToProject(targetItem);
+                    });
+                }
+            }
+
+            itemsArray.forEach((item) => {
+                const trigger = item.querySelector('.project-trigger');
+                if (!trigger) return;
+                trigger.addEventListener('click', () => {
+                    const isOpen = item.classList.contains('is-open');
+                    if (isOpen) {
+                        setProjectState(item, false);
+                        syncToggleAllButton();
+                    } else {
+                        openSingleProject(item, true);
+                    }
+                });
+            });
+
+            if (toggleAllBtn) {
+                toggleAllBtn.addEventListener('click', () => {
+                    const isAllOpen = toggleAllBtn.dataset.expanded === 'true';
+                    const nextState = !isAllOpen;
+                    itemsArray.forEach((item) => setProjectState(item, nextState));
+                    syncToggleAllButton();
+                });
+            }
+
+            quickJumpLinks.forEach((link) => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const targetId = link.getAttribute('data-project-jump');
+                    const targetItem = targetId ? document.getElementById(targetId) : null;
+                    if (targetItem) {
+                        openSingleProject(targetItem, true);
+                        try { history.replaceState(null, '', `#${targetId}`); } catch (err) { /* file:// */ }
+                    }
+                });
+            });
+
+            if (dockPrevBtn) {
+                dockPrevBtn.addEventListener('click', () => {
+                    if (activeProjectIndex > 0) {
+                        openSingleProject(itemsArray[activeProjectIndex - 1], true);
+                    }
+                });
+            }
+
+            if (dockNextBtn) {
+                dockNextBtn.addEventListener('click', () => {
+                    if (activeProjectIndex >= 0 && activeProjectIndex < itemsArray.length - 1) {
+                        openSingleProject(itemsArray[activeProjectIndex + 1], true);
+                    }
+                });
+            }
+
+            if (dockCollapseBtn) {
+                dockCollapseBtn.addEventListener('click', () => {
+                    const lastItem = activeProjectIndex >= 0 ? itemsArray[activeProjectIndex] : itemsArray[0];
+                    itemsArray.forEach((item) => setProjectState(item, false));
+                    syncToggleAllButton();
+                    if (lastItem) {
+                        setTimeout(() => scrollToProject(lastItem), 180);
+                    }
+                });
+            }
+
+            if (stickyBar) {
+                const updateStickyShadow = () => {
+                    const headerHeight = header ? header.offsetHeight : NAV_OFFSET;
+                    stickyBar.classList.toggle('is-stuck', stickyBar.getBoundingClientRect().top <= headerHeight + 2);
+                };
+                updateStickyShadow();
+                window.addEventListener('scroll', updateStickyShadow, { passive: true });
+            }
+
+            window.addEventListener('beforeprint', () => {
+                itemsArray.forEach((item) => setProjectState(item, true));
+                syncToggleAllButton();
+            });
+
+            /* ====== MENU DROPDOWN + CHUYỂN TRANG MƯỢT ====== */
+            const dd = document.getElementById('navProjects');
+            if (dd) dd.addEventListener('mouseleave', function () { dd.classList.remove('force-close'); });
+
+            const root = document.documentElement;
+            let leaving = false;
+
+            function leaveTo(href) {
+                if (leaving) return;
+                leaving = true;
+                root.classList.add('is-leaving');
+                setTimeout(function () { window.location.href = href; }, 220);
+            }
+
+            window.addEventListener('pageshow', function (e) {
+                if (e.persisted) {
+                    leaving = false;
+                    root.classList.remove('is-leaving');
+                    root.classList.add('is-ready');
+                }
+            });
+
+            document.addEventListener('click', function (e) {
+                const a = e.target.closest('a');
+                if (!a) return;
+                if (dd && dd.contains(a)) { dd.classList.add('force-close'); a.blur(); }
+
+                if (a.dataset.scrollTop === 'true') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+                    return;
+                }
+
+                if (a.dataset.lesson) {
+                    const id = a.hash.replace('#', '');
+                    const card = document.getElementById(id);
+                    if (card) {
+                        e.preventDefault();
+                        try { history.pushState(null, '', '#' + id); } catch (err) { /* file:// */ }
+                        openSingleProject(card, true);
+                        return;
+                    }
+                }
+
+                if (reduceMotion || e.defaultPrevented || e.button !== 0 ||
+                    e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                if (a.target === '_blank' || a.hasAttribute('download') || !a.getAttribute('href')) return;
+                const url = new URL(a.href, window.location.href);
+                if (url.protocol !== window.location.protocol || url.host !== window.location.host) return;
+                if (url.pathname === window.location.pathname) {
+                    if (!url.hash) {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                    return;
+                }
+                e.preventDefault();
+                leaveTo(url.href);
+            });
+
+            window.addEventListener('popstate', function () {
+                const id = window.location.hash.replace('#', '');
+                const card = id ? document.getElementById(id) : null;
+                if (card && card.classList.contains('project-item')) {
+                    openSingleProject(card, true);
+                }
+            });
+
+            /* ====== KHỞI TẠO ====== */
+            function markReady() { root.classList.add('is-ready'); }
+            requestAnimationFrame(function () {
+                const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+                Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 700); })]).then(function () {
+                    requestAnimationFrame(function () { requestAnimationFrame(markReady); });
+                });
+            });
+
+            const initial = window.location.hash.replace('#', '');
+            if (initial) {
+                const initialCard = document.getElementById(initial);
+                if (initialCard && initialCard.classList.contains('project-item')) {
+                    window.addEventListener('load', function () {
+                        setTimeout(function () { openSingleProject(initialCard, true); }, 100);
+                    });
+                }
+            }
+        })();
+    </script>
+</body>
+
+</html>
